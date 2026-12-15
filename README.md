@@ -4,15 +4,32 @@ LinkPicker is a native macOS app. When another application opens an `http` or `h
 
 It is a standalone SwiftUI application. It does not install or talk to Finicky, a helper URL handler, Automator, or AppleScript.
 
-## Requirements
+Requires **macOS 14** or later on Apple silicon.
 
-- macOS 14 or later
-- Xcode 16 or later, with the Swift toolchain
-- No third-party libraries
-
-## Build
+## Install with Homebrew
 
 ```sh
+brew install --cask orknist/tap/linkpicker
+```
+
+Homebrew copies `LinkPicker.app` to `/Applications`. Upgrade later with:
+
+```sh
+brew update
+brew upgrade --cask linkpicker
+```
+
+Open LinkPicker once and choose **Set LinkPicker as Default Browser…**. macOS asks you to confirm. LinkPicker does not change that setting by itself.
+
+The first launch is ad-hoc signed. If Gatekeeper blocks it, right-click LinkPicker in `/Applications` and choose Open.
+
+## Build from source
+
+You need **macOS 14** or later and **Xcode 16** or later, with the Swift toolchain. There are no third-party libraries.
+
+```sh
+git clone https://github.com/orknist/linkpicker.git
+cd linkpicker
 ./scripts/build.sh
 ```
 
@@ -24,13 +41,21 @@ swift test
 
 runs the automated tests without packaging the app.
 
-## Install
+To install that build for yourself:
 
 ```sh
 ./scripts/install.sh
 ```
 
-This copies the app to `~/Applications/LinkPicker.app`, registers it with Launch Services, and opens it. Settings appears so you can make it the default browser.
+This copies the app to `~/Applications/LinkPicker.app`, registers it with Launch Services, and opens it.
+
+The zip attached to a GitHub release, and downloaded by the Homebrew cask, is:
+
+```sh
+./scripts/package-release.sh
+```
+
+That writes `dist/LinkPicker.zip` with `LinkPicker.app` at the top level, then prints its SHA-256.
 
 ## Make LinkPicker the default browser
 
@@ -43,7 +68,7 @@ Or open **System Settings → Desktop & Dock → Default web browser** and choos
 
 After that, links from other apps are delivered to LinkPicker directly. A second application is not required.
 
-If LinkPicker is missing from the list, quit it, run `./scripts/install.sh` again, and open **Diagnostics…** under Settings → Advanced. It should say `Registered for HTTPS: yes`.
+If LinkPicker is missing from the list, quit it, open it again from `/Applications` (Homebrew) or `~/Applications` (the install script), and open **Diagnostics…** under Settings → Advanced. It should say `Registered for HTTPS: yes`.
 
 ## Use
 
@@ -88,11 +113,25 @@ The integration script registers the built app, delivers a preview link and a La
 
 ## Uninstall
 
+Homebrew:
+
+```sh
+brew uninstall --cask linkpicker
+```
+
+Preferences stay until you zap them:
+
+```sh
+brew uninstall --cask --zap linkpicker
+```
+
+A build installed with `./scripts/install.sh` is removed with:
+
 ```sh
 ./scripts/uninstall.sh
 ```
 
-This removes the login item, unregisters the bundle, deletes `~/Applications/LinkPicker.app` and `/Applications/LinkPicker.app` if you copied it there, and deletes the preference file. It does not change your default browser. If LinkPicker is still selected, choose another browser in System Settings.
+That script also removes the login item, unregisters the bundle, and deletes `~/Applications/LinkPicker.app` and `/Applications/LinkPicker.app`. Neither path changes your default browser. If LinkPicker is still selected, choose another browser in System Settings.
 
 ## Limitations
 
