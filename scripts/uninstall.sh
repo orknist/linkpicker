@@ -20,8 +20,8 @@ unregister_bundle() {
 
 unregister_bundle "${HOME}/Applications/LinkPicker.app"
 unregister_bundle "/Applications/LinkPicker.app"
-if [[ -d "$ROOT/dist/LinkPicker.app" ]]; then
-  "$LSREGISTER" -u "$ROOT/dist/LinkPicker.app" >/dev/null 2>&1 || true
+if [[ -d "$ROOT/dist.noindex/LinkPicker.app" ]]; then
+  "$LSREGISTER" -u "$ROOT/dist.noindex/LinkPicker.app" >/dev/null 2>&1 || true
 fi
 
 defaults delete app.linkpicker.macos.settings >/dev/null 2>&1 || true

@@ -4,6 +4,8 @@ LinkPicker is a native macOS app. When another application opens an `http` or `h
 
 It is a standalone SwiftUI application. It does not install or talk to Finicky, a helper URL handler, Automator, or AppleScript.
 
+<img width="454" height="330" alt="LinkPicker" src="https://github.com/user-attachments/assets/fc5fa562-2131-44cd-bea4-b9bbe0c828a8" />
+
 Requires **macOS 14** or later on Apple silicon.
 
 ## Install with Homebrew
@@ -33,7 +35,7 @@ cd linkpicker
 ./scripts/build.sh
 ```
 
-The script runs the tests, then writes `dist/LinkPicker.app`. Pass `--skip-tests` to rebuild the app only.
+The script runs the tests, then writes `dist.noindex/LinkPicker.app`. Pass `--skip-tests` to rebuild the app only. The `.noindex` folder keeps that build out of Spotlight and Launchpad.
 
 ```sh
 swift test
@@ -55,7 +57,7 @@ The zip attached to a GitHub release, and downloaded by the Homebrew cask, is:
 ./scripts/package-release.sh
 ```
 
-That writes `dist/LinkPicker.zip` with `LinkPicker.app` at the top level, then prints its SHA-256.
+That writes `dist.noindex/LinkPicker.zip` with `LinkPicker.app` at the top level, then prints its SHA-256.
 
 ## Make LinkPicker the default browser
 

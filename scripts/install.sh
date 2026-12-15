@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP="$ROOT/dist/LinkPicker.app"
+APP="$ROOT/dist.noindex/LinkPicker.app"
 DEST="${HOME}/Applications/LinkPicker.app"
 LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 

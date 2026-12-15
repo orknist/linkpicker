@@ -2,12 +2,15 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP="$ROOT/dist/LinkPicker.app"
+APP="$ROOT/dist.noindex/LinkPicker.app"
 TRACE="$(mktemp)"
 OUT="$(mktemp)"
 
+LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+
 cleanup() {
   osascript -e 'tell application "LinkPicker" to quit' >/dev/null 2>&1 || true
+  "$LSREGISTER" -u "$APP" >/dev/null 2>&1 || true
   rm -f "$TRACE" "$OUT"
 }
 trap cleanup EXIT
@@ -16,7 +19,7 @@ if [[ ! -d "$APP" ]]; then
   "$ROOT/scripts/build.sh" --skip-tests
 fi
 
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
+"$LSREGISTER" -f "$APP"
 osascript -e 'tell application "LinkPicker" to quit' >/dev/null 2>&1 || true
 sleep 0.4
 
